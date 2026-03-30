@@ -1,0 +1,68 @@
+🔢 Integer Types (whole numbers)
+
+Rust is very explicit about size + signed/unsigned:
+
+Signed (can be negative)
+i8 → -128 to 127
+i16
+i32 → default (most common)
+i64
+i128
+isize → depends on system (32-bit or 64-bit)
+Unsigned (only positive)
+u8
+u16
+u32
+u64
+u128
+usize → used for indexing arrays
+
+👉 Example:
+
+let x: i32 = -10;
+let y: u8 = 255;
+🔥 Floating-Point Types
+f32 → single precision
+f64 → default, more precise
+let pi: f64 = 3.14159;
+🔤 Character Type
+char → 4 bytes, Unicode (not ASCII only!)
+let letter: char = 'A';
+let emoji: char = '🔥';
+🧠 Boolean Type
+bool → true or false
+let is_active: bool = true;
+📦 Tuple (fixed-size group)
+
+Different types in one structure:
+
+let tup: (i32, f64, char) = (10, 3.14, 'x');
+
+Access:
+
+let x = tup.0;
+📚 Array (fixed-size, same type)
+let arr: [i32; 3] = [1, 2, 3];
+⚡ Special Primitive Types
+Unit Type
+() → means “nothing” (like void)
+fn do_something() -> () {
+}
+Never Type
+! → function never returns (infinite loop, panic)
+fn crash() -> ! {
+    panic!("Error!");
+}
+🧩 Quick Mental Model
+Numbers → i32, f64
+True/False → bool
+Text char → char
+Group fixed values → tuple
+List fixed size → array
+⚠️ Real-world tip (this matters)
+
+Rust forces you to think about memory and performance early:
+
+Use i32 unless you really need something else
+Use usize for indexing
+Don’t blindly use big types like i128 → slower
